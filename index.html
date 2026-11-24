@@ -1089,39 +1089,38 @@
               <th rowspan="2" id="thHeaderWilayah" style="vertical-align: middle; background:#1f4e78; color:white;">WILAYAH</th>
               <th rowspan="2" style="vertical-align: middle; background:#1f4e78; color:white;">TOTAL PUS</th>
               <th rowspan="2" style="vertical-align: middle; background:#0284c7; color:white;">PUS BARU</th>
-              <th colspan="8" style="background:#28a745; color:white;">PESERTA KB AKTIF</th>
+              <th colspan="9" style="background:#28a745; color:white;">PESERTA KB AKTIF</th>
               <th colspan="4" style="background:#0284c7; color:white;">AKSEPTOR KB BARU</th>
               <th rowspan="2" style="vertical-align: middle; background:#f59e0b; color:white;">GANTI CARA</th>
-              <th colspan="2" style="background:#0d9488; color:white;">METODE KONTRASEPSI</th>
+              <th colspan="3" style="background:#0d9488; color:white;">METODE KONTRASEPSI</th>
               <th colspan="7" style="background:#dc3545; color:white;">BUKAN PESERTA KB</th>
               <th colspan="7" style="background:#0f766e; color:white;">KELOMPOK UMUR</th>
-              <!-- KEPESERTAAN JKN SETELAH KELOMPOK UMUR -->
               <th colspan="4" style="background:#4338ca; color:white;">KEPESERTAAN JKN</th>
               <th colspan="5" style="background:#6c757d; color:white;">BUKAN PUS</th>
             </tr>
             <tr>
               <th style="background:#d4edda;">BER-KB</th>
               <th>PIL</th><th>SUNTIK</th><th>KONDOM</th><th>IMPLAN</th><th>IUD</th><th>MOW</th><th>MOP</th>
+              <th style="background:#ede9fe; color:#5b21b6;">MAL</th>
               <th style="background:#bae6fd; color:#0369a1;">TOTAL BARU</th>
               <th>KBPP</th><th>PASCA DO</th><th>MURNI</th>
               <th style="background:#ccfbf1; color:#0f766e;">MKJP</th><th>NON-MKJP</th>
+              <th style="background:#ede9fe; color:#5b21b6;">MAL</th>
               <th style="background:#f8d7da;">TDK-KB</th>
               <th>HAMIL</th>
               <th style="background:#fed7aa; color:#9a3412;">HML-BARU</th>
               <th>IAS</th><th>IAT</th><th>TIAL</th><th>TKI</th>
               <th>15-19 THN</th><th>20-24 THN</th><th>25-29 THN</th><th>30-34 THN</th><th>35-39 THN</th><th>40-44 TH</th><th>&gt;=45 THN</th>
-              <!-- SUB-HEADER KEPESERTAAN JKN -->
               <th style="background:#e0e7ff; color:#312e81;">PBI</th>
               <th style="background:#e0e7ff; color:#312e81;">NON PBI</th>
               <th style="background:#e0e7ff; color:#312e81;">SWASTA</th>
               <th style="background:#fee2e2; color:#991b1b;">TDK PUNYA</th>
-              <!-- SUB-HEADER BUKAN PUS -->
               <th style="background:#e2e3e5;">BKN-PUS</th>
               <th>CERAI</th><th>MNGL</th><th>PINDAH</th><th>USIA 50+</th>
             </tr>
           </thead>
           <tbody id="recapTableBody">
-            <tr><td colspan="42" style="text-align:center; padding: 20px;">Silakan atur filter dan klik <b>Tampilkan Rekap</b></td></tr>
+            <tr><td colspan="44" style="text-align:center; padding: 20px;">Silakan atur filter dan klik <b>Tampilkan Rekap</b></td></tr>
           </tbody>
         </table>
       </div>
@@ -1396,10 +1395,10 @@
           <div class="chart-container"><canvas id="chartStatusProp"></canvas></div>
         </div>
 
-        <!-- 2. Rasio MKJP vs Non-MKJP -->
+        <!-- 2. RASIO MKJP vs NON-MKJP vs MAL -->
         <div class="chart-box">
           <div class="chart-box-title" style="display: flex; justify-content: space-between; align-items: center;">
-            <span>⚖️ RASIO MKJP vs NON-MKJP</span>
+            <span>⚖️ RASIO MKJP vs NON-MKJP vs MAL</span>
             <button type="button" class="btn-nav btn-secondary" style="padding: 3px 8px; font-size: 11px;" onclick="downloadSingleChartAsPNG('chartMkjpRasio', 'Rasio_MKJP_vs_Non_MKJP')">📷 PNG</button>
           </div>
           <div class="chart-container"><canvas id="chartMkjpRasio"></canvas></div>
@@ -1564,7 +1563,7 @@
         • <code>PBI</code> | <code>BUKAN PBI</code> | <code>SWASTA</code> | <code>TIDAK MEMILIKI</code><br><br>
 
         <b>2. Kolom KB_Januari s.d KB_Desember (Kolom 25–36):</b><br>
-        • <b>Peserta KB:</b> <code>SUNTIK</code>, <code>PIL</code>, <code>KONDOM</code>, <code>IMPLAN</code>, <code>IUD</code>, <code>MOW</code>, <code>MOP</code><br>
+        • <b>Peserta KB:</b> <code>SUNTIK</code>, <code>PIL</code>, <code>KONDOM</code>, <code>IMPLAN</code>, <code>IUD</code>, <code>MOW</code>, <code>MOP</code>, <code>MAL</code><br>
         • <b>Bukan Peserta KB:</b> <code>IAS</code>, <code>IAT</code>, <code>TIAL</code>, <code>HAMIL</code>, <code>TKI</code><br>
         • <b>Mutasi:</b> <code>BERCERAI</code>, <code>SUAMI/ISTRI MENINGGAL</code>, <code>PINDAH</code><br>        
         <small style="color: #64748b;">*Catatan: Kolom yang belum ada data bulanan dapat dikosongkan.</small>
@@ -2535,6 +2534,8 @@
   let chartTrendBulananInstance = null;
 
   const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+  let prevYearKbHistory = Array(12).fill("");
+  let isLoadingPrevYearKb = false;
 
   function parseAllowedDusun(raw) {
     if (!raw) return [];
@@ -2740,6 +2741,7 @@
               <option value="IUD">IUD</option>
               <option value="MOW">MOW</option>
               <option value="MOP">MOP</option>
+              <option value="MAL">MAL</option>
             </optgroup>
             <optgroup label="BUKAN PESERTA KB">
               <option value="IAS">IAS</option>
@@ -2771,6 +2773,20 @@
         el.addEventListener("change", checkAndLockKbTable);
       }
     });
+
+    const thnInputEl = document.getElementById("tahun_input");
+    if (thnInputEl) {
+      thnInputEl.addEventListener("change", async () => {
+        hitungUmurIstri();
+        await loadPrevYearKbHistory();
+      });
+    }
+
+    const nikIstriEl = document.getElementById("nik_istri");
+    if (nikIstriEl) {
+      nikIstriEl.addEventListener("change", () => loadPrevYearKbHistory());
+      nikIstriEl.addEventListener("blur", () => loadPrevYearKbHistory());
+    }
     
     checkAndLockKbTable();
   };
@@ -2981,9 +2997,102 @@
         sel.title = "";
       }
     }
+
+    applyMalConstraints();
   }
 
-// --- KONTROL DROPDOWN BERTINGKAT UNTUK DOWNLOAD DATA TERISI ---
+  // Tarik riwayat 12 bulan tahun sebelumnya (tahun - 1) dari Supabase untuk validasi MAL lintas tahun
+  async function loadPrevYearKbHistory(nikOverride = null, tahunOverride = null, idPusOverride = null) {
+    const nikVal = String(nikOverride ?? document.getElementById("nik_istri")?.value ?? "").trim();
+    const idPusVal = String(idPusOverride ?? document.getElementById("id_pus")?.value ?? "").trim();
+    const tahunAktif = parseInt(tahunOverride ?? document.getElementById("tahun_input")?.value ?? new Date().getFullYear(), 10);
+    const prevYear = tahunAktif - 1;
+
+    prevYearKbHistory = Array(12).fill("");
+
+    const isDummyNik = (!nikVal || nikVal.length !== 16 || nikVal === "9999999999999999");
+    if (isDummyNik && !idPusVal) {
+      applyMalConstraints();
+      return;
+    }
+
+    isLoadingPrevYearKb = true;
+    try {
+      const mKeys = ["kb_jan", "kb_feb", "kb_mar", "kb_apr", "kb_mei", "kb_jun", "kb_jul", "kb_agu", "kb_sep", "kb_okt", "kb_nov", "kb_des"];
+      let query = db.from('data_pus').select(mKeys.join(', ')).eq('tahun', prevYear);
+
+      if (!isDummyNik) {
+        query = query.eq('nik_istri', nikVal);
+      } else {
+        query = query.eq('id_pus', idPusVal);
+      }
+
+      const { data, error } = await query;
+      if (!error && data && data.length > 0) {
+        // Gabungkan riwayat (mengantisipasi jika PUS sempat pindah wilayah di tahun sebelumnya)
+        const merged = Array(12).fill("");
+        data.forEach(row => {
+          mKeys.forEach((mk, idx) => {
+            const val = String(row[mk] || "").trim().toUpperCase();
+            if (val && val !== "--KOSONG--" && val !== "-") {
+              merged[idx] = val;
+            }
+          });
+        });
+        prevYearKbHistory = merged;
+      }
+    } catch (err) {
+      console.warn("Gagal memuat riwayat tahun sebelumnya untuk validasi MAL:", err);
+    } finally {
+      isLoadingPrevYearKb = false;
+      applyMalConstraints();
+    }
+  }
+
+  // Aktifkan/disable opsi MAL per bulan: hanya boleh 1..6 bulan setelah status HAMIL terakhir
+  function applyMalConstraints() {
+    const timeline = [];
+    for (let i = 0; i < 12; i++) {
+      timeline.push(String(prevYearKbHistory[i] || "").trim().toUpperCase());
+    }
+    for (let m = 1; m <= 12; m++) {
+      const sel = document.getElementById("kb_" + m);
+      timeline.push(sel ? String(sel.value || "").trim().toUpperCase() : "");
+    }
+
+    for (let m = 1; m <= 12; m++) {
+      const sel = document.getElementById("kb_" + m);
+      if (!sel) continue;
+
+      const optMal = sel.querySelector('option[value="MAL"]');
+      if (!optMal) continue;
+
+      const curIdx = 11 + m; // 12 = Jan .. 23 = Des tahun berjalan
+      let lastHamilIdx = -1;
+
+      for (let k = curIdx - 1; k >= 0; k--) {
+        const st = evaluateKbStatus(timeline[k]);
+        if (st.type === "BUKAN_PESERTA" && st.reason === "HAMIL") {
+          lastHamilIdx = k;
+          break;
+        }
+      }
+
+      const diffMonths = (lastHamilIdx !== -1) ? (curIdx - lastHamilIdx) : -1;
+      const isMalAllowed = (diffMonths >= 1 && diffMonths <= 6);
+
+      optMal.disabled = !isMalAllowed;
+
+      // Jika sedang tidak memenuhi syarat dan sebelumnya terlanjur memilih MAL, kosongkan otomatis
+      if (!isMalAllowed && !isLoadingPrevYearKb && String(sel.value || "").toUpperCase() === "MAL") {
+        sel.value = "";
+        sel.setAttribute("data-prev", "");
+        timeline[curIdx] = "";
+      }
+    }
+  }
+
+  // --- KONTROL DROPDOWN BERTINGKAT UNTUK DOWNLOAD DATA TERISI ---
   function initDlExportDropdowns() {
     const selTingkat = document.getElementById("dlExpTingkat");
     if (!selTingkat) return;
@@ -3249,11 +3358,13 @@
     if (s === "IMP" || s.startsWith("IMP ") || s.startsWith("IMP-")) s = "IMPLAN";
 
     // 3. Kategori PESERTA KB
-    const metodeKB = ["SUNTIK", "PIL", "KONDOM", "IMPLAN", "IUD", "MOW", "MOP"];
+    const metodeKB = ["SUNTIK", "PIL", "KONDOM", "IMPLAN", "IUD", "MOW", "MOP", "MAL"];
     for (let m of metodeKB) {
       if (s === m || s.startsWith(m + " ") || s.startsWith(m + "-") || s.startsWith(m + "/")) {
         const isMkjp = ["IMPLAN", "IUD", "MOW", "MOP"].includes(m);
-        return { type: "PESERTA_KB", method: m, isMkjp: isMkjp };
+        const isMal = (m === "MAL");
+        const isNonMkjp = ["PIL", "SUNTIK", "KONDOM"].includes(m);
+        return { type: "PESERTA_KB", method: m, isMkjp: isMkjp, isNonMkjp: isNonMkjp, isMal: isMal };
       }
     }
 
@@ -3261,7 +3372,9 @@
       let regex = new RegExp("\\b" + m + "\\b", "i");
       if (regex.test(s)) {
         const isMkjp = ["IMPLAN", "IUD", "MOW", "MOP"].includes(m);
-        return { type: "PESERTA_KB", method: m, isMkjp: isMkjp };
+        const isMal = (m === "MAL");
+        const isNonMkjp = ["PIL", "SUNTIK", "KONDOM"].includes(m);
+        return { type: "PESERTA_KB", method: m, isMkjp: isMkjp, isNonMkjp: isNonMkjp, isMal: isMal };
       }
     }
 
@@ -3614,7 +3727,7 @@
       }
     }
 
-    document.getElementById("recapTableBody").innerHTML = "<tr><td colspan='42' style='text-align:center; padding: 20px;'>Silakan atur filter dan klik Tampilkan Rekap</td></tr>";
+    document.getElementById("recapTableBody").innerHTML = "<tr><td colspan='44' style='text-align:center; padding: 20px;'>Silakan atur filter dan klik Tampilkan Rekap</td></tr>";
   }
   
   function resetRecapFilters() {
@@ -3779,7 +3892,8 @@
         { val: "IMPLAN", text: "IMPLAN" },
         { val: "IUD", text: "IUD" },
         { val: "MOW", text: "MOW" },
-        { val: "MOP", text: "MOP" }
+        { val: "MOP", text: "MOP" },
+        { val: "MAL", text: "MAL" }
       ];
     } else if (cat === "AKSEPTOR_KB_BARU") {
       labelJudul = "PILIH METODE AKSEPTOR KB BARU:";
@@ -3790,7 +3904,8 @@
         { val: "IMPLAN", text: "IMPLAN" },
         { val: "IUD", text: "IUD" },
         { val: "MOW", text: "MOW" },
-        { val: "MOP", text: "MOP" }
+        { val: "MOP", text: "MOP" },
+        { val: "MAL", text: "MAL" }
       ];
     } else if (cat === "ALASAN_TIDAK_KB") {
       labelJudul = "PILIH ALASAN TIDAK BER-KB:";
@@ -4341,12 +4456,13 @@
     return val !== "" && val !== "null" && val !== "undefined" && !/^0+$/.test(val);
   }
   
-  function acceptAndAutoFillMutasi(index) {
+  async function acceptAndAutoFillMutasi(index) {
     const item = cachedPendingMutasiList[index];
     if (!item || !item.payload) return;
 
     const payloadData = typeof item.payload === "string" ? JSON.parse(item.payload) : item.payload;
 
+    await loadPrevYearKbHistory(payloadData.nik_istri, payloadData.tahun || item.tahun, "");
     
     const monthPayloadKeys = ["kb_jan", "kb_feb", "kb_mar", "kb_apr", "kb_mei", "kb_jun", "kb_jul", "kb_agu", "kb_sep", "kb_okt", "kb_nov", "kb_des"];
     monthPayloadKeys.forEach(mKey => {
@@ -5238,19 +5354,19 @@
     const monthKey = mKeys[bulan - 1];
 
     const tbody = document.getElementById("recapTableBody");
-    tbody.innerHTML = "<tr><td colspan='42' style='text-align:center; padding: 20px;'>Mengambil seluruh data rekapitulasi...</td></tr>";
+    tbody.innerHTML = "<tr><td colspan='44' style='text-align:center; padding: 20px;'>Mengambil seluruh data rekapitulasi...</td></tr>";
 
     let allData = [];
     try {
       allData = await fetchAllPusDataChunked(tahun, filterKec, filterDesa, filterDusun);
     } catch (err) {
       console.error("Fetch Error:", err);
-      tbody.innerHTML = `<tr><td colspan='42' style='text-align:center; color:red; padding: 20px;'>Gagal memuat: ${err.message}</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan='44' style='text-align:center; color:red; padding: 20px;'>Gagal memuat: ${err.message}</td></tr>`;
       return;
     }
 
     if (!allData || allData.length === 0) {
-      tbody.innerHTML = "<tr><td colspan='42' style='text-align:center; color:#dc2626; font-weight:bold; padding: 30px;'>Tidak ada data PUS yang terdaftar untuk filter wilayah dan tahun ini.</td></tr>";
+      tbody.innerHTML = "<tr><td colspan='44' style='text-align:center; color:#dc2626; font-weight:bold; padding: 30px;'>Tidak ada data PUS yang terdaftar untuk filter wilayah dan tahun ini.</td></tr>";
       Swal.fire({
         icon: 'info',
         title: 'Data Kosong',
@@ -5262,12 +5378,11 @@
     function emptyRecapItem(name) {
       return {
         wilayah: name, total_pus: 0, pus_baru: 0, ber_kb: 0, tidak_kb: 0,
-        pil: 0, stk: 0, kdm: 0, imp: 0, iud: 0, mow: 0, mop: 0,
+        pil: 0, stk: 0, kdm: 0, imp: 0, iud: 0, mow: 0, mop: 0, mal: 0,
         kb_baru_total: 0, kb_baru_kbpp: 0, kb_baru_pasca_do: 0, kb_baru_murni: 0,
         ganti_cara: 0, mkjp: 0, non_mkjp: 0,
         ias: 0, iat: 0, tial: 0, hamil: 0, hamil_baru: 0, tki: 0,
         u15_19: 0, u20_24: 0, u25_29: 0, u30_34: 0, u35_39: 0, u40_44: 0, u45_plus: 0,
-        // Kolom JKN
         jkn_pbi: 0, jkn_non_pbi: 0, jkn_swasta: 0, jkn_none: 0,
         bukan_pus: 0, bcr: 0, mng: 0, pndh: 0, usia_50: 0
       };
@@ -5342,8 +5457,10 @@
           else if (cur.method === "IUD") grouped[key].iud++;
           else if (cur.method === "MOW") grouped[key].mow++;
           else if (cur.method === "MOP") grouped[key].mop++;
+          else if (cur.method === "MAL") grouped[key].mal++;
 
           if (cur.isMkjp) grouped[key].mkjp++;
+          else if (cur.isMal) { /* MAL berdiri sendiri di kolom d.mal */ }
           else grouped[key].non_mkjp++;
 
           if (res.isKbBaru) {
@@ -5385,7 +5502,7 @@
 
       const groupKeys = Object.keys(grouped);
       if (groupKeys.length === 0) {
-        tbody.innerHTML = "<tr><td colspan='42' style='text-align:center; color:#dc2626; font-weight:bold; padding: 30px;'>Tidak ada data PUS yang terdaftar untuk filter wilayah ini.</td></tr>";
+        tbody.innerHTML = "<tr><td colspan='44' style='text-align:center; color:#dc2626; font-weight:bold; padding: 30px;'>Tidak ada data PUS yang terdaftar untuk filter wilayah ini.</td></tr>";
         return;
       }
 
@@ -5403,22 +5520,22 @@
           <td style="background:#e0f2fe; font-weight:bold; color:#0284c7;">${d.pus_baru}</td>
           <td style="background:#d4edda; font-weight:bold;">${d.ber_kb}</td>
           <td>${d.pil}</td><td>${d.stk}</td><td>${d.kdm}</td><td>${d.imp}</td><td>${d.iud}</td><td>${d.mow}</td><td>${d.mop}</td>
+          <td style="background:#f3e8ff; font-weight:bold; color:#6d28d9;">${d.mal}</td>
           <td style="background:#e0f2fe; font-weight:bold; color:#0284c7;">${d.kb_baru_total}</td>
           <td>${d.kb_baru_kbpp}</td><td>${d.kb_baru_pasca_do}</td><td>${d.kb_baru_murni}</td>
           <td style="background:#fef3c7; font-weight:bold; color:#d97706;">${d.ganti_cara}</td>
           <td style="background:#ccfbf1; font-weight:bold;">${d.mkjp}</td>
           <td>${d.non_mkjp}</td>
+          <td style="background:#f3e8ff; font-weight:bold; color:#6d28d9;">${d.mal}</td>
           <td style="background:#f8d7da; font-weight:bold;">${d.tidak_kb}</td>
           <td>${d.hamil}</td>
           <td style="background:#fff7ed; font-weight:bold; color:#c2410c;">${d.hamil_baru}</td>
           <td>${d.ias}</td><td>${d.iat}</td><td>${d.tial}</td><td>${d.tki}</td>
           <td>${d.u15_19}</td><td>${d.u20_24}</td><td>${d.u25_29}</td><td>${d.u30_34}</td><td>${d.u35_39}</td><td>${d.u40_44}</td><td>${d.u45_plus}</td>
-          <!-- 4 KOLOM JKN SETELAH KELOMPOK UMUR -->
           <td style="background:#f5f3ff;">${d.jkn_pbi}</td>
           <td style="background:#f5f3ff;">${d.jkn_non_pbi}</td>
           <td style="background:#f5f3ff;">${d.jkn_swasta}</td>
           <td style="background:#fff1f2; color:#991b1b;">${d.jkn_none}</td>
-          <!-- KOLOM BUKAN PUS -->
           <td style="background:#e2e3e5; font-weight:bold;">${d.bukan_pus}</td>
           <td>${d.bcr}</td><td>${d.mng}</td><td>${d.pndh}</td><td>${d.usia_50}</td>
         </tr>`;
@@ -5437,11 +5554,13 @@
         <td style="background:#bae6fd; font-size:13px; color:#0369a1;">${totalAll.pus_baru}</td>
         <td style="background:#c3e6cb; font-size:13px;">${totalAll.ber_kb}</td>
         <td>${totalAll.pil}</td><td>${totalAll.stk}</td><td>${totalAll.kdm}</td><td>${totalAll.imp}</td><td>${totalAll.iud}</td><td>${totalAll.mow}</td><td>${totalAll.mop}</td>
+        <td style="background:#ddd6fe; font-size:13px; color:#5b21b6;">${totalAll.mal}</td>
         <td style="background:#bae6fd; font-size:13px; color:#0369a1;">${totalAll.kb_baru_total}</td>
         <td>${totalAll.kb_baru_kbpp}</td><td>${totalAll.kb_baru_pasca_do}</td><td>${totalAll.kb_baru_murni}</td>
         <td style="background:#fde68a; font-size:13px; color:#b45309;">${totalAll.ganti_cara}</td>
         <td style="background:#99f6e4; font-size:13px;">${totalAll.mkjp}</td>
         <td>${totalAll.non_mkjp}</td>
+        <td style="background:#ddd6fe; font-size:13px; color:#5b21b6;">${totalAll.mal}</td>
         <td style="background:#f5c6cb; font-size:13px;">${totalAll.tidak_kb}</td>
         <td>${totalAll.hamil}</td>
         <td style="background:#fed7aa; font-size:13px; color:#9a3412;">${totalAll.hamil_baru}</td>
@@ -5453,18 +5572,16 @@
         <td style="text-align:center;">${totalAll.u35_39}</td>
         <td style="text-align:center;">${totalAll.u40_44}</td>
         <td style="text-align:center;">${totalAll.u45_plus}</td>
-        <!-- TOTAL 4 KOLOM JKN -->
         <td style="background:#ede9fe; font-size:12px; color:#312e81;">${totalAll.jkn_pbi}</td>
         <td style="background:#ede9fe; font-size:12px; color:#312e81;">${totalAll.jkn_non_pbi}</td>
         <td style="background:#ede9fe; font-size:12px; color:#312e81;">${totalAll.jkn_swasta}</td>
         <td style="background:#fecdd3; font-size:12px; color:#991b1b;">${totalAll.jkn_none}</td>
-        <!-- TOTAL BUKAN PUS -->
         <td style="background:#d6d8d9; font-size:13px;">${totalAll.bukan_pus}</td>
         <td>${totalAll.bcr}</td><td>${totalAll.mng}</td><td>${totalAll.pndh}</td><td>${totalAll.usia_50}</td>
       </tr>`;
     } catch (renderErr) {
       console.error("Render Loop Error:", renderErr);
-      tbody.innerHTML = `<tr><td colspan='42' style='text-align:center; color:red; padding: 20px;'>Terjadi kesalahan saat memproses data: ${renderErr.message}</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan='44' style='text-align:center; color:red; padding: 20px;'>Terjadi kesalahan saat memproses data: ${renderErr.message}</td></tr>`;
     }
   }
   
@@ -5896,8 +6013,10 @@
         else if (cur.method === "IUD") t.iud++;
         else if (cur.method === "MOW") t.mow++;
         else if (cur.method === "MOP") t.mop++;
+        else if (cur.method === "MAL") t.mal++;
 
         if (cur.isMkjp) t.mkjp++;
+        else if (cur.isMal) { /* MAL berdiri sendiri */ }
         else t.non_mkjp++;
 
         if (res.isKbBaru) {
@@ -6015,15 +6134,15 @@
       });
     }
 
-    // 2. Chart Rasio MKJP vs Non-MKJP
+    // 2. Chart RASIO MKJP vs NON-MKJP vs MAL
     const canvasMkjpRasio = document.getElementById('chartMkjpRasio');
     if (canvasMkjpRasio) {
       if (chartMkjpRasioInstance) chartMkjpRasioInstance.destroy();
       chartMkjpRasioInstance = new Chart(canvasMkjpRasio.getContext('2d'), {
         type: 'doughnut',
         data: { 
-          labels: ['MKJP', 'Non-MKJP'], 
-          datasets: [{ data: [t.mkjp, t.non_mkjp], backgroundColor: ['#0d9488', '#38bdf8'] }] 
+          labels: ['MKJP', 'Non-MKJP', 'MAL'], 
+          datasets: [{ data: [t.mkjp, t.non_mkjp, t.mal], backgroundColor: ['#0d9488', '#38bdf8', '#8b5cf6'] }] 
         },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, cutout: '65%' }
       });
@@ -6078,8 +6197,8 @@
       chartMixKontrasepsiInstance = new Chart(canvasMix.getContext('2d'), {
         type: 'bar',
         data: { 
-          labels: ['Suntik', 'Pil', 'Kondom', 'Implan', 'IUD', 'MOW', 'MOP'], 
-          datasets: [{ label: 'Peserta', data: [t.stk, t.pil, t.kdm, t.imp, t.iud, t.mow, t.mop], backgroundColor: '#3b82f6' }] 
+          labels: ['Suntik', 'Pil', 'Kondom', 'Implan', 'IUD', 'MOW', 'MOP', 'MAL'], 
+          datasets: [{ label: 'Peserta', data: [t.stk, t.pil, t.kdm, t.imp, t.iud, t.mow, t.mop, t.mal], backgroundColor: '#3b82f6' }] 
         },
         options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
       });
@@ -6248,7 +6367,7 @@
         doc.setFontSize(9);
         doc.setFont(undefined, 'bold');
         doc.setTextColor(31, 78, 120);
-        doc.text("RASIO MKJP vs NON-MKJP", 40 + colW + 15, chartY);
+        doc.text("RASIO MKJP vs NON-MKJP vs MAL", 40 + colW + 15, chartY);
         doc.addImage(img2, 'PNG', 40 + colW + 15, chartY + 10, colW, colH);
       }
 
@@ -6507,9 +6626,9 @@
     });
   }
 
-  function selectDataForEdit(d) {
+  async function selectDataForEdit(d) {
     closeSearchModal();
-    showFormView();
+    showFormView();    
     document.getElementById("id_pus").value = d.id_pus;
     document.getElementById("original_id_pus").value = d.id_pus;
     document.getElementById("original_kode_dusun").value = d.kode_dusun;
@@ -6532,6 +6651,8 @@
     checkJumlahAnak();
     document.getElementById("umur_anak_terkecil").value = d.umur_anak_terkecil;
     setSelectValueCaseInsensitive("peserta_jkn", d.peserta_jkn);
+
+    await loadPrevYearKbHistory(d.nik_istri, d.tahun, d.id_pus);
 
     let hasMutated = false;
     for (let i = 1; i <= 12; i++) {
@@ -6927,10 +7048,10 @@
       // 1. DEFINISI STRUKTUR HEADER (BARIS 1 & BARIS 2)
       const headerRow1 = [
         "NO.", namaKolomWilayah, "TOTAL PUS", "PUS BARU",
-        "PESERTA KB AKTIF", "", "", "", "", "", "", "",
+        "PESERTA KB AKTIF", "", "", "", "", "", "", "", "",
         "AKSEPTOR KB BARU", "", "", "",
         "GANTI CARA",
-        "METODE KONTRASEPSI", "",
+        "METODE KONTRASEPSI", "", "",
         "BUKAN PESERTA KB", "", "", "", "", "", "",
         "KELOMPOK UMUR", "", "", "", "", "", "",
         "KEPESERTAAN JKN", "", "", "",
@@ -6939,10 +7060,10 @@
 
       const headerRow2 = [
         "", "", "", "",
-        "BER-KB", "PIL", "SUNTIK", "KONDOM", "IMPLAN", "IUD", "MOW", "MOP",
+        "BER-KB", "PIL", "SUNTIK", "KONDOM", "IMPLAN", "IUD", "MOW", "MOP", "MAL",
         "TOTAL BARU", "KBPP", "PASCA DO", "MURNI",
         "",
-        "MKJP", "NON-MKJP",
+        "MKJP", "NON-MKJP", "MAL",
         "TDK-KB", "HAMIL", "HML-BARU", "IAS", "IAT", "TIAL", "TKI",
         "15-19 THN", "20-24 THN", "25-29 THN", "30-34 THN", "35-39 THN", "40-44 TH", ">=45 THN",
         "PBI", "NON PBI", "SWASTA", "TDK PUNYA",
@@ -6954,49 +7075,50 @@
       r1.height = 25;
       r2.height = 24;
 
-      // 2. MERGE CELL HEADER TINGKAT ATAS
-      worksheet.mergeCells('A1:A2'); // NO.
-      worksheet.mergeCells('B1:B2'); // WILAYAH
-      worksheet.mergeCells('C1:C2'); // TOTAL PUS
-      worksheet.mergeCells('D1:D2'); // PUS BARU
-      worksheet.mergeCells('E1:L1'); // PESERTA KB AKTIF
-      worksheet.mergeCells('M1:P1'); // AKSEPTOR KB BARU
-      worksheet.mergeCells('Q1:Q2'); // GANTI CARA
-      worksheet.mergeCells('R1:S1'); // METODE KONTRASEPSI
-      worksheet.mergeCells('T1:Z1'); // BUKAN PESERTA KB
-      worksheet.mergeCells('AA1:AG1'); // KELOMPOK UMUR
-      worksheet.mergeCells('AH1:AK1'); // KEPESERTAAN JKN
-      worksheet.mergeCells('AL1:AP1'); // BUKAN PUS
+      // 2. MERGE CELL HEADER TINGKAT ATAS (44 KOLOM: A s.d. AR)
+      worksheet.mergeCells('A1:A2');   // NO.
+      worksheet.mergeCells('B1:B2');   // WILAYAH
+      worksheet.mergeCells('C1:C2');   // TOTAL PUS
+      worksheet.mergeCells('D1:D2');   // PUS BARU
+      worksheet.mergeCells('E1:M1');   // PESERTA KB AKTIF (9 kolom)
+      worksheet.mergeCells('N1:Q1');   // AKSEPTOR KB BARU (4 kolom)
+      worksheet.mergeCells('R1:R2');   // GANTI CARA
+      worksheet.mergeCells('S1:U1');   // METODE KONTRASEPSI (3 kolom)
+      worksheet.mergeCells('V1:AB1');  // BUKAN PESERTA KB (7 kolom)
+      worksheet.mergeCells('AC1:AI1'); // KELOMPOK UMUR (7 kolom)
+      worksheet.mergeCells('AJ1:AM1'); // KEPESERTAAN JKN (4 kolom)
+      worksheet.mergeCells('AN1:AR1'); // BUKAN PUS (5 kolom)
 
-      // 3. WARNA BACKGROUND HEADER TINGKAT 1 (HEX ARGB)
+      // 3. WARNA BACKGROUND HEADER TINGKAT 1
       const header1Colors = {
-        1: "FF1F4E78", 2: "FF1F4E78", 3: "FF1F4E78", 4: "FF0284C7", // No, Wil, Tot PUS, PUS Baru
-        5: "FF28A745", 6: "FF28A745", 7: "FF28A745", 8: "FF28A745", 9: "FF28A745", 10: "FF28A745", 11: "FF28A745", 12: "FF28A745", // Peserta KB
-        13: "FF0284C7", 14: "FF0284C7", 15: "FF0284C7", 16: "FF0284C7", // KB Baru
-        17: "FFF59E0B", // Ganti Cara
-        18: "FF0D9488", 19: "FF0D9488", // Metode Kontrasepsi
-        20: "FFDC3545", 21: "FFDC3545", 22: "FFDC3545", 23: "FFDC3545", 24: "FFDC3545", 25: "FFDC3545", 26: "FFDC3545", // Bukan KB
-        27: "FF0F766E", 28: "FF0F766E", 29: "FF0F766E", 30: "FF0F766E", 31: "FF0F766E", 32: "FF0F766E", 33: "FF0F766E", // Kel Umur
-        34: "FF4338CA", 35: "FF4338CA", 36: "FF4338CA", 37: "FF4338CA", // JKN
-        38: "FF6C757D", 39: "FF6C757D", 40: "FF6C757D", 41: "FF6C757D", 42: "FF6C757D"  // Bukan PUS
+        1: "FF1F4E78", 2: "FF1F4E78", 3: "FF1F4E78", 4: "FF0284C7",
+        5: "FF28A745", 6: "FF28A745", 7: "FF28A745", 8: "FF28A745", 9: "FF28A745", 10: "FF28A745", 11: "FF28A745", 12: "FF28A745", 13: "FF28A745",
+        14: "FF0284C7", 15: "FF0284C7", 16: "FF0284C7", 17: "FF0284C7",
+        18: "FFF59E0B",
+        19: "FF0D9488", 20: "FF0D9488", 21: "FF0D9488",
+        22: "FFDC3545", 23: "FFDC3545", 24: "FFDC3545", 25: "FFDC3545", 26: "FFDC3545", 27: "FFDC3545", 28: "FFDC3545",
+        29: "FF0F766E", 30: "FF0F766E", 31: "FF0F766E", 32: "FF0F766E", 33: "FF0F766E", 34: "FF0F766E", 35: "FF0F766E",
+        36: "FF4338CA", 37: "FF4338CA", 38: "FF4338CA", 39: "FF4338CA",
+        40: "FF6C757D", 41: "FF6C757D", 42: "FF6C757D", 43: "FF6C757D", 44: "FF6C757D"
       };
 
-      // WARNA BACKGROUND SUB-HEADER (BARIS 2)
       const header2Colors = {
-        5: { bg: "FFD4EDDA", fg: "FF155724" },  // BER-KB
-        13: { bg: "FFBAE6FD", fg: "FF0369A1" }, // TOTAL BARU
-        18: { bg: "FFCCFBF1", fg: "FF0F766E" }, // MKJP
-        20: { bg: "FFF8D7DA", fg: "FF721C24" }, // TDK-KB
-        22: { bg: "FFFED7AA", fg: "FF9A3412" }, // HML-BARU
-        34: { bg: "FFE0E7FF", fg: "FF312E81" }, // PBI
-        35: { bg: "FFE0E7FF", fg: "FF312E81" }, // NON PBI
-        36: { bg: "FFE0E7FF", fg: "FF312E81" }, // SWASTA
-        37: { bg: "FFFEE2E2", fg: "FF991B1B" }, // TDK PUNYA
-        38: { bg: "FFE2E3E5", fg: "FF383D41" }  // BKN-PUS
+        5:  { bg: "FFD4EDDA", fg: "FF155724" }, // BER-KB
+        13: { bg: "FFEDE9FE", fg: "FF5B21B6" }, // MAL (Peserta KB)
+        14: { bg: "FFBAE6FD", fg: "FF0369A1" }, // TOTAL BARU
+        19: { bg: "FFCCFBF1", fg: "FF0F766E" }, // MKJP
+        21: { bg: "FFEDE9FE", fg: "FF5B21B6" }, // MAL (Metode Kontrasepsi)
+        22: { bg: "FFF8D7DA", fg: "FF721C24" }, // TDK-KB
+        24: { bg: "FFFED7AA", fg: "FF9A3412" }, // HML-BARU
+        36: { bg: "FFE0E7FF", fg: "FF312E81" }, // PBI
+        37: { bg: "FFE0E7FF", fg: "FF312E81" }, // NON PBI
+        38: { bg: "FFE0E7FF", fg: "FF312E81" }, // SWASTA
+        39: { bg: "FFFEE2E2", fg: "FF991B1B" }, // TDK PUNYA
+        40: { bg: "FFE2E3E5", fg: "FF383D41" }  // BKN-PUS
       };
 
       // Styling Baris 1
-      for (let c = 1; c <= 42; c++) {
+      for (let c = 1; c <= 44; c++) {
         const cell = r1.getCell(c);
         const bg = header1Colors[c] || "FF1F4E78";
         cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: bg } };
@@ -7011,7 +7133,7 @@
       }
 
       // Styling Baris 2
-      for (let c = 1; c <= 42; c++) {
+      for (let c = 1; c <= 44; c++) {
         const cell = r2.getCell(c);
         cell.border = {
           top: { style: "thin", color: { argb: "FFCBD5E1" } },
@@ -7023,7 +7145,7 @@
         if (header2Colors[c]) {
           cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: header2Colors[c].bg } };
           cell.font = { name: "Segoe UI", size: 7.5, bold: true, color: { argb: header2Colors[c].fg } };
-        } else if (![1, 2, 3, 4, 17].includes(c)) {
+        } else if (![1, 2, 3, 4, 18].includes(c)) {
           cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF1F5F9" } };
           cell.font = { name: "Segoe UI", size: 7.5, bold: true, color: { argb: "FF334155" } };
         }
@@ -7047,8 +7169,8 @@
           rowValues.push(!isNaN(num) && text !== "" && !isNaN(text) ? num : text);
         });
 
-        // Menangani baris total yang di-colspan 2 sel
-        if (isTotalRow && rowValues.length === 41) {
+        // Menangani baris total yang di-colspan 2 sel (43 td -> 44 kolom)
+        if (isTotalRow && rowValues.length === 43) {
           rowValues.unshift("");
           rowValues[1] = "JUMLAH / TOTAL";
         }
@@ -7060,8 +7182,8 @@
           worksheet.mergeCells(`A${excelRow.number}:B${excelRow.number}`);
         }
 
-        // 5. STYLING SEL DATA (WARNA DAN POSISI SESUAI GAMBAR)
-        for (let colIdx = 1; colIdx <= 42; colIdx++) {
+        // 5. STYLING SEL DATA (44 KOLOM)
+        for (let colIdx = 1; colIdx <= 44; colIdx++) {
           const cell = excelRow.getCell(colIdx);
           cell.border = {
             top: { style: "thin", color: { argb: "FFCBD5E1" } },
@@ -7070,77 +7192,77 @@
             right: { style: "thin", color: { argb: "FFCBD5E1" } }
           };
 
-          // Alignment
-          if (colIdx === 2 && !isTotalRow) {
-            cell.alignment = { vertical: "middle", horizontal: "left" };
-          } else {
-            cell.alignment = { vertical: "middle", horizontal: "center" };
-          }
+          cell.alignment = (colIdx === 2 && !isTotalRow)
+            ? { vertical: "middle", horizontal: "left" }
+            : { vertical: "middle", horizontal: "center" };
 
-          // Font default baris data
           cell.font = {
             name: "Segoe UI",
             size: isTotalRow ? 9.5 : 8.5,
-            bold: isTotalRow || [1, 2, 3, 4, 5, 13, 17, 18, 20, 22, 38].includes(colIdx),
+            bold: isTotalRow || [1, 2, 3, 4, 5, 13, 14, 18, 19, 21, 22, 24, 40].includes(colIdx),
             color: { argb: "FF1E293B" }
           };
 
-          // Warna Latar Khusus Kolom Ringkasan
           if (isTotalRow) {
             cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFE9ECEF" } };
-            if (colIdx === 4 || colIdx === 13) {
+            if (colIdx === 4 || colIdx === 14) {
               cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFBAE6FD" } };
               cell.font = { name: "Segoe UI", size: 9.5, bold: true, color: { argb: "FF0369A1" } };
             } else if (colIdx === 5) {
               cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFC3E6CB" } };
               cell.font = { name: "Segoe UI", size: 9.5, bold: true, color: { argb: "FF155724" } };
-            } else if (colIdx === 17) {
+            } else if (colIdx === 13 || colIdx === 21) {
+              cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFDDD6FE" } };
+              cell.font = { name: "Segoe UI", size: 9.5, bold: true, color: { argb: "FF5B21B6" } };
+            } else if (colIdx === 18) {
               cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFFDE68A" } };
               cell.font = { name: "Segoe UI", size: 9.5, bold: true, color: { argb: "FFB45309" } };
-            } else if (colIdx === 18) {
+            } else if (colIdx === 19) {
               cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF99F6E4" } };
               cell.font = { name: "Segoe UI", size: 9.5, bold: true, color: { argb: "FF0F766E" } };
-            } else if (colIdx === 20) {
+            } else if (colIdx === 22) {
               cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF5C6CB" } };
               cell.font = { name: "Segoe UI", size: 9.5, bold: true, color: { argb: "FF721C24" } };
-            } else if (colIdx === 22) {
+            } else if (colIdx === 24) {
               cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFFED7AA" } };
               cell.font = { name: "Segoe UI", size: 9.5, bold: true, color: { argb: "FF9A3412" } };
-            } else if ([34, 35, 36].includes(colIdx)) {
+            } else if ([36, 37, 38].includes(colIdx)) {
               cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFEDE9FE" } };
               cell.font = { name: "Segoe UI", size: 9, bold: true, color: { argb: "FF312E81" } };
-            } else if (colIdx === 37) {
+            } else if (colIdx === 39) {
               cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFFECDD3" } };
               cell.font = { name: "Segoe UI", size: 9, bold: true, color: { argb: "FF991B1B" } };
-            } else if (colIdx === 38) {
+            } else if (colIdx === 40) {
               cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFD6D8D9" } };
             }
           } else {
-            // Baris data biasa
-            if (colIdx === 4 || colIdx === 13) {
+            if (colIdx === 4 || colIdx === 14) {
               cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFE0F2FE" } };
               cell.font = { name: "Segoe UI", size: 8.5, bold: true, color: { argb: "FF0284C7" } };
             } else if (colIdx === 5) {
               cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFD4EDDA" } };
               cell.font = { name: "Segoe UI", size: 8.5, bold: true, color: { argb: "FF155724" } };
-            } else if (colIdx === 17) {
+            } else if (colIdx === 13 || colIdx === 21) {
+              cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF3E8FF" } };
+              cell.font = { name: "Segoe UI", size: 8.5, bold: true, color: { argb: "FF6D28D9" } };
+            } else if (colIdx === 18) {
               cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFFEF3C7" } };
               cell.font = { name: "Segoe UI", size: 8.5, bold: true, color: { argb: "FFD97706" } };
-            } else if (colIdx === 18) {
+            } else if (colIdx === 19) {
               cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFCCFBF1" } };
               cell.font = { name: "Segoe UI", size: 8.5, bold: true, color: { argb: "FF0F766E" } };
-            } else if (colIdx === 20) {
+            } else if (colIdx === 22) {
               cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF8D7DA" } };
               cell.font = { name: "Segoe UI", size: 8.5, bold: true, color: { argb: "FF721C24" } };
-            } else if (colIdx === 22) {
+            } else if (colIdx === 24) {
               cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFFFF7ED" } };
               cell.font = { name: "Segoe UI", size: 8.5, bold: true, color: { argb: "FFC2410C" } };
-            } else if ([34, 35, 36].includes(colIdx)) {
+            } else if ([36, 37, 38].includes(colIdx)) {
               cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF5F3FF" } };
-            } else if (colIdx === 37) {
+            } else if (colIdx === 39) {
               cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFFFF1F2" } };
               cell.font = { name: "Segoe UI", size: 8.5, bold: true, color: { argb: "FF991B1B" } };
-            } else if (colIdx === 38) {
+            } else if (colIdx === 40) {
               cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFE2E3E5" } };
               cell.font = { name: "Segoe UI", size: 8.5, bold: true, color: { argb: "FF383D41" } };
             }
@@ -7246,38 +7368,33 @@
           { content: namaKolomWilayah, rowSpan: 2, styles: { fillColor: [31, 78, 120] } },
           { content: "TOTAL PUS", rowSpan: 2, styles: { fillColor: [31, 78, 120] } },
           { content: "PUS BARU", rowSpan: 2, styles: { fillColor: [2, 132, 199] } },
-          { content: "PESERTA KB AKTIF", colSpan: 8, styles: { fillColor: [40, 167, 69] } },
+          { content: "PESERTA KB AKTIF", colSpan: 9, styles: { fillColor: [40, 167, 69] } },
           { content: "AKSEPTOR KB BARU", colSpan: 4, styles: { fillColor: [2, 132, 199] } },
           { content: "GANTI CARA", rowSpan: 2, styles: { fillColor: [245, 158, 11] } },
-          { content: "METODE KONTRASEPSI", colSpan: 2, styles: { fillColor: [13, 148, 136] } },
+          { content: "METODE KONTRASEPSI", colSpan: 3, styles: { fillColor: [13, 148, 136] } },
           { content: "BUKAN PESERTA KB", colSpan: 7, styles: { fillColor: [220, 53, 69] } },
           { content: "KELOMPOK UMUR", colSpan: 7, styles: { fillColor: [15, 118, 110] } },
           { content: "KEPESERTAAN JKN", colSpan: 4, styles: { fillColor: [67, 56, 202] } },
           { content: "BUKAN PUS", colSpan: 5, styles: { fillColor: [108, 117, 125] } }
         ],
         [
-          // Sub-kolom Peserta KB
           { content: "BER-KB", styles: { fillColor: [212, 237, 218], textColor: [21, 87, 36] } },
           { content: "PIL" }, { content: "SUNTIK" }, { content: "KONDOM" }, { content: "IMPLAN" }, { content: "IUD" }, { content: "MOW" }, { content: "MOP" },
-          // Sub-kolom KB Baru
+          { content: "MAL", styles: { fillColor: [237, 233, 254], textColor: [91, 33, 182] } },
           { content: "TOTAL BARU", styles: { fillColor: [186, 230, 253], textColor: [3, 105, 161] } },
           { content: "KBPP" }, { content: "PASCA DO" }, { content: "MURNI" },
-          // Sub-kolom Metode
           { content: "MKJP", styles: { fillColor: [204, 251, 241], textColor: [15, 118, 110] } },
           { content: "NON-MKJP" },
-          // Sub-kolom Bukan KB
+          { content: "MAL", styles: { fillColor: [237, 233, 254], textColor: [91, 33, 182] } },
           { content: "TDK-KB", styles: { fillColor: [248, 215, 218], textColor: [114, 28, 36] } },
           { content: "HAMIL" },
           { content: "HML-BARU", styles: { fillColor: [254, 215, 170], textColor: [154, 52, 18] } },
           { content: "IAS" }, { content: "IAT" }, { content: "TIAL" }, { content: "TKI" },
-          // Sub-kolom Umur
           { content: "15-19 THN" }, { content: "20-24 THN" }, { content: "25-29 THN" }, { content: "30-34 THN" }, { content: "35-39 THN" }, { content: "40-44 TH" }, { content: ">=45 THN" },
-          // Sub-kolom JKN
           { content: "PBI", styles: { fillColor: [224, 231, 255], textColor: [49, 46, 129] } },
           { content: "NON PBI", styles: { fillColor: [224, 231, 255], textColor: [49, 46, 129] } },
           { content: "SWASTA", styles: { fillColor: [224, 231, 255], textColor: [49, 46, 129] } },
           { content: "TDK PUNYA", styles: { fillColor: [254, 226, 226], textColor: [153, 27, 27] } },
-          // Sub-kolom Bukan PUS
           { content: "BKN-PUS", styles: { fillColor: [226, 227, 229], textColor: [56, 61, 65] } },
           { content: "CERAI" }, { content: "MNGL" }, { content: "PINDAH" }, { content: "USIA 50+" }
         ]
@@ -7348,43 +7465,40 @@
           1: { cellWidth: 85 }   // Nama Wilayah
         },
         didParseCell: function (data) {
-          // Terapkan warna sel pada baris data biasa
           if (data.section === 'body') {
             const rowRaw = data.row.raw;
             const isTotal = rowRaw[0] && typeof rowRaw[0] === 'object' && rowRaw[0].content === "JUMLAH / TOTAL";
             const colIdx = data.column.index;
 
-          if (isTotal) {
-            data.cell.styles.fontStyle = 'bold';
-            // Pewarnaan khusus baris JUMLAH / TOTAL
-            if (colIdx === 2) { data.cell.styles.fillColor = [233, 236, 239]; }
-            else if (colIdx === 3) { data.cell.styles.fillColor = [186, 230, 253]; data.cell.styles.textColor = [3, 105, 161]; } // PUS Baru
-            else if (colIdx === 4) { data.cell.styles.fillColor = [195, 230, 203]; data.cell.styles.textColor = [21, 87, 36]; }  // Ber-KB
-            else if (colIdx === 12) { data.cell.styles.fillColor = [186, 230, 253]; data.cell.styles.textColor = [3, 105, 161]; } // Total Baru
-            else if (colIdx === 16) { data.cell.styles.fillColor = [253, 230, 138]; data.cell.styles.textColor = [180, 83, 9]; }  // Ganti Cara
-            else if (colIdx === 17) { data.cell.styles.fillColor = [153, 246, 228]; data.cell.styles.textColor = [15, 118, 110]; } // MKJP
-            else if (colIdx === 19) { data.cell.styles.fillColor = [245, 198, 203]; data.cell.styles.textColor = [114, 28, 36]; } // Tdk-KB
-            else if (colIdx === 21) { data.cell.styles.fillColor = [254, 215, 170]; data.cell.styles.textColor = [154, 52, 18]; } // Hml-Baru
-            else if ([33, 34, 35].includes(colIdx)) { data.cell.styles.fillColor = [237, 233, 254]; data.cell.styles.textColor = [49, 46, 129]; } // JKN
-            else if (colIdx === 36) { data.cell.styles.fillColor = [254, 205, 211]; data.cell.styles.textColor = [153, 27, 27]; } // Tdk Punya JKN
-            else if (colIdx === 37) { data.cell.styles.fillColor = [214, 216, 217]; } // Bukan PUS
-            else { data.cell.styles.fillColor = [233, 236, 239]; }
-          } else {
-            // Pewarnaan sel baris data biasa sesuai palet web
-            if (colIdx === 3) { data.cell.styles.fillColor = [224, 242, 254]; data.cell.styles.textColor = [2, 132, 199]; data.cell.styles.fontStyle = 'bold'; }
-            else if (colIdx === 4) { data.cell.styles.fillColor = [212, 237, 218]; data.cell.styles.textColor = [21, 87, 36]; data.cell.styles.fontStyle = 'bold'; }
-            else if (colIdx === 12) { data.cell.styles.fillColor = [224, 242, 254]; data.cell.styles.textColor = [2, 132, 199]; data.cell.styles.fontStyle = 'bold'; }
-            else if (colIdx === 16) { data.cell.styles.fillColor = [254, 243, 199]; data.cell.styles.textColor = [217, 119, 6]; data.cell.styles.fontStyle = 'bold'; }
-            else if (colIdx === 17) { data.cell.styles.fillColor = [204, 251, 241]; data.cell.styles.textColor = [15, 118, 110]; data.cell.styles.fontStyle = 'bold'; }
-            else if (colIdx === 19) { data.cell.styles.fillColor = [248, 215, 218]; data.cell.styles.textColor = [114, 28, 36]; data.cell.styles.fontStyle = 'bold'; }
-            else if (colIdx === 21) { data.cell.styles.fillColor = [255, 247, 237]; data.cell.styles.textColor = [194, 65, 12]; data.cell.styles.fontStyle = 'bold'; }
-            else if ([33, 34, 35].includes(colIdx)) { data.cell.styles.fillColor = [245, 243, 255]; }
-            else if (colIdx === 36) { data.cell.styles.fillColor = [255, 241, 242]; data.cell.styles.textColor = [153, 27, 27]; }
-            else if (colIdx === 37) { data.cell.styles.fillColor = [226, 227, 229]; data.cell.styles.fontStyle = 'bold'; }
+            if (isTotal) {
+              data.cell.styles.fontStyle = 'bold';
+              if (colIdx === 2) { data.cell.styles.fillColor = [233, 236, 239]; }
+              else if (colIdx === 3 || colIdx === 13) { data.cell.styles.fillColor = [186, 230, 253]; data.cell.styles.textColor = [3, 105, 161]; }
+              else if (colIdx === 4) { data.cell.styles.fillColor = [195, 230, 203]; data.cell.styles.textColor = [21, 87, 36]; }
+              else if (colIdx === 12 || colIdx === 20) { data.cell.styles.fillColor = [221, 214, 254]; data.cell.styles.textColor = [91, 33, 182]; }
+              else if (colIdx === 17) { data.cell.styles.fillColor = [253, 230, 138]; data.cell.styles.textColor = [180, 83, 9]; }
+              else if (colIdx === 18) { data.cell.styles.fillColor = [153, 246, 228]; data.cell.styles.textColor = [15, 118, 110]; }
+              else if (colIdx === 21) { data.cell.styles.fillColor = [245, 198, 203]; data.cell.styles.textColor = [114, 28, 36]; }
+              else if (colIdx === 23) { data.cell.styles.fillColor = [254, 215, 170]; data.cell.styles.textColor = [154, 52, 18]; }
+              else if ([35, 36, 37].includes(colIdx)) { data.cell.styles.fillColor = [237, 233, 254]; data.cell.styles.textColor = [49, 46, 129]; }
+              else if (colIdx === 38) { data.cell.styles.fillColor = [254, 205, 211]; data.cell.styles.textColor = [153, 27, 27]; }
+              else if (colIdx === 39) { data.cell.styles.fillColor = [214, 216, 217]; }
+              else { data.cell.styles.fillColor = [233, 236, 239]; }
+            } else {
+              if (colIdx === 3 || colIdx === 13) { data.cell.styles.fillColor = [224, 242, 254]; data.cell.styles.textColor = [2, 132, 199]; data.cell.styles.fontStyle = 'bold'; }
+              else if (colIdx === 4) { data.cell.styles.fillColor = [212, 237, 218]; data.cell.styles.textColor = [21, 87, 36]; data.cell.styles.fontStyle = 'bold'; }
+              else if (colIdx === 12 || colIdx === 20) { data.cell.styles.fillColor = [243, 232, 255]; data.cell.styles.textColor = [109, 40, 217]; data.cell.styles.fontStyle = 'bold'; }
+              else if (colIdx === 17) { data.cell.styles.fillColor = [254, 243, 199]; data.cell.styles.textColor = [217, 119, 6]; data.cell.styles.fontStyle = 'bold'; }
+              else if (colIdx === 18) { data.cell.styles.fillColor = [204, 251, 241]; data.cell.styles.textColor = [15, 118, 110]; data.cell.styles.fontStyle = 'bold'; }
+              else if (colIdx === 21) { data.cell.styles.fillColor = [248, 215, 218]; data.cell.styles.textColor = [114, 28, 36]; data.cell.styles.fontStyle = 'bold'; }
+              else if (colIdx === 23) { data.cell.styles.fillColor = [255, 247, 237]; data.cell.styles.textColor = [194, 65, 12]; data.cell.styles.fontStyle = 'bold'; }
+              else if ([35, 36, 37].includes(colIdx)) { data.cell.styles.fillColor = [245, 243, 255]; }
+              else if (colIdx === 38) { data.cell.styles.fillColor = [255, 241, 242]; data.cell.styles.textColor = [153, 27, 27]; }
+              else if (colIdx === 39) { data.cell.styles.fillColor = [226, 227, 229]; data.cell.styles.fontStyle = 'bold'; }
+            }
           }
-        }
-      }
-    });
+        }      
+      });
 
     Swal.close();
 
@@ -9067,6 +9181,7 @@
   }
   
   function resetInputForm() {
+    prevYearKbHistory = Array(12).fill("");
     document.getElementById("pusForm").reset();
     document.getElementById("id_pus").value = "";
     document.getElementById("original_id_pus").value = "";
@@ -9427,6 +9542,7 @@
         ["", "IUD", "IUD / Spiral"],
         ["", "MOW", "Metode Operasi Wanita (Tubektomi)"],
         ["", "MOP", "Metode Operasi Pria (Vasektomi)"],
+        ["", "MAL", "Metode Amenorea Laktasi"],
         ["", "IAS", "Ingin Anak Segera"],
         ["", "IAT", "Ingin Anak Ditunda"],
         ["", "TIAL", "Tidak Ingin Anak Lagi"],
@@ -9649,6 +9765,7 @@
         ["", "IUD", "IUD / Spiral"],
         ["", "MOW", "Metode Operasi Wanita (Tubektomi)"],
         ["", "MOP", "Metode Operasi Pria (Vasektomi)"],
+        ["", "MAL", "Metode Amenorea Laktasi"],
         ["", "IAS", "Ingin Anak Segera"],
         ["", "IAT", "Ingin Anak Ditunda"],
         ["", "TIAL", "Tidak Ingin Anak Lagi"],
